@@ -4,18 +4,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CalcLogic {
-    private List <String>history =  new ArrayList<>();
+    private final List <String>history =  new ArrayList<>();
     private String line;
      public String getHistory(){
-        String rtn ="";
+        StringBuilder rtn = new StringBuilder();
          for (String item : history){
-             rtn= item + "\n" + rtn;
+             rtn.insert(0, item + "\n");
          }
-        return rtn;
+        return rtn.toString();
     }
     void push (String value) {
         history.add(value);
-        return;
     }
     void setLine(String inp){
         line = inp;
@@ -23,10 +22,9 @@ public class CalcLogic {
     int calculate() {
         char [] items= line.toCharArray();
         int rtn=0;
-        int lastitem=0;
         int flag = 0;
         for(char item: items){
-            if (item ==61)
+            if (item == 61)// if it is =
                 return rtn;
             if (item == 43)//+
                 flag = 1;
@@ -36,19 +34,21 @@ public class CalcLogic {
                 flag = 3;
             else if (item == 42){
                 flag = 4;
-            }else if (item>47 && item <58){
+            } else if (item>47 && item <58){
                 if (flag ==1 || flag ==0)
                     rtn += (item-48);
                 else if (flag==2)
                     rtn -= (item-48);
                 else if (flag==3)
-                    rtn /= (item-48);
+                    if (item-48 == 0) {
+                        break;
+                    }
+                    else rtn /= (item - 48);
                 else if (flag==4)
                     rtn *= (item-48);
                 flag=0;
             }
-
         }
-        return 0;
+        return rtn;
     }
 }
